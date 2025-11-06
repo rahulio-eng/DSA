@@ -1,0 +1,61 @@
+linear search 
+n = int(input("Enter number of Customers: "))
+Customers_ID = []
+
+for i in range(n):
+    ID = int(input(f"Enter ID of Customer {i + 1}: "))
+    Customers_ID.append(ID)
+
+Customer_ID = int(input("Enter Customer ID to search: "))
+
+flag = 0  # 0 = not found, 1 = found
+
+for i in range(n):
+    if Customers_ID[i] == Customer_ID:
+        print(f"Customer ID found at position {i + 1}")
+        flag = 1
+        break
+
+if flag == 0:
+    print("Customer ID not found.")
+
+
+binary search
+def binary_search(arr, x):
+    low = 0
+    high = len(arr) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+
+        if x == arr[mid]:
+            return mid  # Element found at index mid
+        elif x > arr[mid]:
+            low = mid + 1  # Search in right half
+        else:
+            high = mid - 1  # Search in left half
+
+    return -1  # Element not found
+
+
+# Input from user
+n = int(input("Enter number of elements: "))
+arr = []
+
+for i in range(n):
+    num = int(input(f"Enter element {i+1}: "))
+    arr.append(num)
+
+arr.sort()  # Binary search requires sorted list
+print("Sorted list:", arr)
+
+x = int(input("Enter number to search: "))
+
+# Call binary search
+index = binary_search(arr, x)
+
+if index != -1:
+    print(f"Element found at index {index}")
+else:
+    print("Element not found")
+

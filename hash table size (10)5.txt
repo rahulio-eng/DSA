@@ -1,0 +1,153 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define SIZE 10
+
+// Structure to represent each hash table entry
+struct Entry {
+    int key;
+    char name[100];
+};
+
+// Hash table
+struct Entry table[SIZE];
+
+// Function prototypes
+void initialize();
+void insert();
+void display();
+int find(int k);
+void Delete(int k);
+
+int main() {
+    int choice, k;
+    char ans;
+
+    initialize();
+
+    do {
+        printf("\n***** HASH TABLE MENU (Linear Probing) *****\n");
+        printf("1. Insert\n2. Display\n3. Search\n4. Delete\n5. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                insert();
+                break;
+
+            case 2:
+                display();
+                break;
+
+            case 3:
+                printf("\n\tEnter a Key to Search: ");
+                scanf("%d", &k);
+                if (find(k) == -1)
+                    printf("\n\tKey %d Not Found!", k);
+                break;
+
+            case 4:
+                printf("\n\tEnter a Key to Delete: ");
+                scanf("%d", &k);
+                Delete(k);
+                break;
+
+            case 5:
+                printf("\n\tExiting...");
+                return 0;
+
+            default:
+                printf("\n\tInvalid Choice!");
+        }
+
+        printf("\n\t..... Do You Want to Continue in Main Menu (y/n): ");
+        scanf(" %c", &ans);
+
+    } while (ans == 'y' || ans == 'Y');
+
+    return 0;
+}
+
+// Initialize hash table
+void initialize() {
+    for (int i = 0; i < SIZE; i++) {
+        table[i].key = -1; // mark as empty
+        strcpy(table[i].name, "NULL");
+    }
+}
+
+// Insert key and value using linear probing
+void insert() {
+    char ans;
+    int k;
+    char n[100];
+
+    do {
+        printf("\n\tEnter a Key: ");
+        scanf("%d", &k);
+        printf("\n\tEnter a Value: ");
+        scanf("%99s", n);
+
+        int hi = k % SIZE;
+        int flag = 0;
+
+        for (int i = 0; i < SIZE; i++) {
+            int index = (hi + i) % SIZE;
+            if (table[index].key == -1) {
+                table[index].key = k;
+                strcpy(table[index].name, n);
+                printf("\n\tInserted at index %d", index);
+                flag = 1;
+                break;
+            }
+        }
+
+        if (flag == 0) {
+            printf("\n\tHash Table is FULL!");
+        }
+
+        printf("\n\t..... Do You Want to Insert More Keys (y/n): ");
+        scanf(" %c", &ans);
+    } while (ans == 'y' || ans == 'Y');
+}
+
+// Display hash table
+void display() {
+    printf("\n\tIndex\tKey\t\tName");
+    for (int i = 0; i < SIZE; i++) {
+        printf("\n\th[%d]\t%d\t\t%s", i, table[i].key, table[i].name);
+    }
+    printf("\n");
+}
+
+// Search for a key (returns index or -1 if not found)
+int find(int k) {
+    int hi = k % SIZE;
+
+    for (int i = 0; i < SIZE; i++) {
+        int index = (hi + i) % SIZE;
+        if (table[index].key == k) {
+            printf("\n\t%d is Found at index %d with Name %s", k, index, table[index].name);
+            return index;
+        }
+        if (table[index].key == -1)
+            return -1; // stop early if an empty cell is found
+    }
+
+    return -1; // not found
+}
+
+// Delete a key
+void Delete(int k) {
+    int index = find(k);
+
+    if (index == -1) {
+        printf("\n\tKey Not Found!");
+    } else {
+        table[index].key = -1; // mark as deleted
+        strcpy(table[index].name, "NULL");
+        printf("\n\tKey %d Deleted!", k);
+    }
+}
